@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>An Toàn Mạng - Tin Học 12</title>
+    <style>
+        /* 1. CẤU HÌNH CHUNG */
+        html { scroll-behavior: smooth; } /* Tạo hiệu ứng cuộn mượt mà */
+        body { font-family: Arial, sans-serif; background: #fff0f3; color: #33334; margin: 0; padding-top: 70px; }
+        
+        /* 2. THANH ĐIỀU HƯỚNG (MENU) */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: #d81b60; color: white;
+            display: flex; justify-content: center;
+            padding: 15px 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        nav a {
+            color: white; text-decoration: none;
+            margin: 0 15px; font-weight: bold; font-size: 14px;
+            transition: 0.3s;
+        }
+        nav a:hover { color: #f8bbd0; }
+
+        /* 3. BỐ CỤC NỘI DUNG */
+        .container { max-width: 800px; margin: auto; padding: 20px; }
+        
+        header { text-align: center; color: #ad1457; margin-bottom: 30px; }
+
+        /* CHIA KHUNG TỪNG PHẦN */
+        section { 
+            background: white; border: 2px solid #f8bbd0;
+            border-radius: 15px; padding: 25px; margin-bottom: 30px;
+            box-shadow: 6px 6px 0px #f8bbd0;
+        }
+
+        h2 { color: #d81b60; margin-top: 0; border-bottom: 2px solid #fff0f3; padding-bottom: 10px; }
+        
+        img { width: 100%; border-radius: 10px; margin: 15px 0; }
+
+        .hotline-box { 
+            background: #fff5f8; border: 1px dashed #d81b60; 
+            padding: 15px; border-radius: 10px; color: #ad1457;
+        }
+
+        /* 4. PHẦN BÌNH LUẬN */
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #f8bbd0; border-radius: 8px; box-sizing: border-box; }
+        button { background: #d81b60; color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; }
+        button:hover { background: #ad1457; }
+
+        .comment-item { 
+            background: #fffafa; border: 1px solid #eee; 
+            padding: 15px; margin-top: 15px; border-radius: 10px; position: relative; 
+        }
+        .del-btn { position: absolute; right: 15px; top: 15px; color: #ff5252; cursor: pointer; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#dinh-nghia">ĐỊNH NGHĨA</a>
+    <a href="#anh-huong">ẢNH HƯỞNG</a>
+    <a href="#bien-phap">BIỆN PHÁP</a>
+    <a href="#gop-y">GÓP Ý</a>
+</nav>
+
+<div class="container">
+    <header>
+        <h1>CẨM NANG AN TOÀN MẠNG</h1>
+        <p>Học sinh thực hiện: Dự án Tin học 12</p>
+    </header>
+
+    <section id="dinh-nghia">
+        <h2>1. Lừa đảo mạng là gì?</h2>
+        
+        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800" alt="Lừa đảo qua mạng">
+      <p>Lừa đảo trên không gian mạng là hành vi sử dụng internet, mạng xã hội để giả mạo cá nhân, tổ chức nhằm chiếm đoạt tài sản hoặc thông tin cá nhân của người dùng.</p>
+    </section>
+
+    <section id="anh-huong">
+        <h2>2. Ảnh hưởng tiêu cực</h2>
+        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800" alt="Hệ lụy">
+        <ul>
+            <li><strong>Tài chính:</strong> Bị rút hết tiền trong thẻ ngân hàng, ví điện tử.</li>
+            <li><strong>Riêng tư:</strong> Bị lộ số CCCD, hình ảnh nhạy cảm để tống tiền.</li>
+            <li><strong>Tâm lý:</strong> Gây lo lắng, mất lòng tin vào các hoạt động online.</li>
+        </ul>
+    </section>
+
+    <section id="bien-phap">
+        <h2>3. Biện pháp phòng chống</h2>
+        <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?w=800" alt="Bảo mật mạng">
+        <div class="hotline-box">
+            <strong>📞 Hotline khẩn cấp:</strong> 069.234.8560 (Cục CSHS) hoặc 113.<br><br>
+            <strong>📢 Quy tắc 3 KHÔNG:</strong> 
+            <ul>
+                <li>KHÔNG cung cấp mã OTP cho bất kỳ ai.</li>
+                <li>KHÔNG nhấn vào các đường link lạ gửi qua tin nhắn.</li>
+                <li>KHÔNG chuyển tiền khi chưa xác minh rõ qua video call.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="gop-y">
+        <h2>4. Góp ý & Bình luận</h2>
+        <input type="text" id="name" placeholder="Tên của bạn...">
+        <textarea id="msg" rows="3" placeholder="Chia sẻ ý kiến của bạn về dự án..."></textarea>
+        <button onclick="send()">Gửi Góp Ý</button>
+
+        <div id="comment-list"></div>
+    </section>
+</div>
+
+<script>
+    // Hàm hiển thị bình luận từ LocalStorage
+    const render = () => {
+        const list = document.getElementById('comment-list');
+        const data = JSON.parse(localStorage.getItem('edu_comments')) || [];
+        list.innerHTML = data.map((item, index) => `
+            <div class="comment-item">
+                <span class="del-btn" onclick="del(${index})">Xóa</span>
+                <strong>${item.u}</strong> <small style="color:#ad1457">(${item.t})</small>
+                <p style="margin: 8px 0 0 0; color: #555;">${item.m}</p>
+            </div>
+        `).join('');
+    };
+
+    // Hàm thêm bình luận mới
+    const send = () => {
+        const u = document.getElementById('name').value;
+        const m = document.getElementById('msg').value;
+        if(!u || !m) return alert('Vui lòng nhập tên và nội dung!');
+
+        const data = JSON.parse(localStorage.getItem('edu_comments')) || [];
+        data.unshift({ u, m, t: new Date().toLocaleString('vi-VN') });
+        localStorage.setItem('edu_comments', JSON.stringify(data));
+
+        document.getElementById('msg').value = '';
+        render();
+      };
+
+    // Hàm xóa bình luận
+    const del = (i) => {
+        if(confirm('Xác nhận xóa bình luận này?')) {
+            const data = JSON.parse(localStorage.getItem('edu_comments')) || [];
+            data.splice(i, 1);
+            localStorage.setItem('edu_comments', JSON.stringify(data));
+            render();
+        }
+    };
+
+    window.onload = render;
+</script>
+
+</body>
+</html>
